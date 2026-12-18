@@ -15,6 +15,7 @@ class Config:
     poll_interval: float = 30.0
     min_file_age: float = 5.0
     transcriber: str = "fake"
+    whisper_model: str = "small"
 
     @classmethod
     def from_env(cls, env=None):
@@ -29,6 +30,7 @@ class Config:
             poll_interval=_positive_number(env, "POLL_INTERVAL", 30.0),
             min_file_age=_positive_number(env, "MIN_FILE_AGE", 5.0),
             transcriber=env.get("TRANSCRIBER", "fake"),
+            whisper_model=env.get("WHISPER_MODEL", "small"),
         )
 
 

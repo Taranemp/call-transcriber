@@ -20,7 +20,7 @@ def main():
 
     try:
         config = Config.from_env()
-        transcriber = build_transcriber(config.transcriber)
+        transcriber = build_transcriber(config.transcriber, config.whisper_model)
     except ConfigError as exc:
         log.error("configuration problem: %s", exc)
         return 2
