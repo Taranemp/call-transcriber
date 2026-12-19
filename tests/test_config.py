@@ -12,7 +12,7 @@ class ConfigTest(unittest.TestCase):
         self.assertEqual(config.state_db, Path("data/state.db"))
         self.assertEqual(config.poll_interval, 30.0)
         self.assertEqual(config.min_file_age, 5.0)
-        self.assertEqual(config.transcriber, "fake")
+        self.assertEqual(config.transcriber, "whisper")        
         self.assertEqual(config.whisper_model, "small")
 
     def test_overrides(self):

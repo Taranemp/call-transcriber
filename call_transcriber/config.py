@@ -14,7 +14,7 @@ class Config:
     state_db: Path = Path("data/state.db")
     poll_interval: float = 30.0
     min_file_age: float = 5.0
-    transcriber: str = "fake"
+    transcriber: str = "whisper"    
     whisper_model: str = "small"
 
     @classmethod
@@ -29,7 +29,7 @@ class Config:
             state_db=Path(env.get("STATE_DB", "data/state.db")),
             poll_interval=_positive_number(env, "POLL_INTERVAL", 30.0),
             min_file_age=_positive_number(env, "MIN_FILE_AGE", 5.0),
-            transcriber=env.get("TRANSCRIBER", "fake"),
+            transcriber=env.get("TRANSCRIBER", "whisper"),            
             whisper_model=env.get("WHISPER_MODEL", "small"),
         )
 
